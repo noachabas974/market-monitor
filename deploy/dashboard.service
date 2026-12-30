@@ -1,0 +1,14 @@
+[Unit]
+Description=Market Monitor Dash Service
+After=network.target
+
+[Service]
+User=svc-dash
+WorkingDirectory=/opt/market-monitor
+ExecStart=/opt/market-monitor/.venv/bin/gunicorn --bind 127.0.0.1:8050 --workers 2 src.app.main:server
+Restart=always
+RestartSec=5
+Environment=PRICE_SOURCE=fallback
+
+[Install]
+WantedBy=multi-user.target
